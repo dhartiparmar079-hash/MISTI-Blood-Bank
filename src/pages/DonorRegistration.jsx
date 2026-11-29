@@ -24,7 +24,7 @@ function DonorRegistration() {
     setMessage("Saving...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/donors", {
+      const response = await fetch("https://misti-blood-bank-backend.onrender.com/api/donors", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"

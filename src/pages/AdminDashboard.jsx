@@ -7,17 +7,17 @@ function AdminDashboard() {
   const [groups, setGroups] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/donors")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/donors")
       .then((res) => res.json())
       .then((data) => setDonors(data))
       .catch((err) => console.log(err));
 
-    fetch("http://localhost:5000/api/requests")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/requests")
       .then((res) => res.json())
       .then((data) => setRequests(data))
       .catch((err) => console.log(err));
 
-    fetch("http://localhost:5000/api/blood-groups")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/blood-groups")
       .then((res) => res.json())
       .then((data) => setGroups(data))
       .catch((err) => console.log(err));

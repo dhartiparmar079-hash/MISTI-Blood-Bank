@@ -13,7 +13,7 @@ function DonorManagement() {
   });
 
   const fetchDonors = () => {
-    fetch("http://localhost:5000/api/donors")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/donors")
       .then((res) => res.json())
       .then((data) => setDonors(data))
       .catch((error) => console.log(error));
@@ -41,7 +41,7 @@ function DonorManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/donors/${editId}`,
+        `https://misti-blood-bank-backend.onrender.com/api/donors/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -82,7 +82,7 @@ function DonorManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/donors/${id}`,
+        `https://misti-blood-bank-backend.onrender.com/api/donors/${id}`,
         { method: "DELETE" }
       );
 

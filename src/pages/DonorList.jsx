@@ -4,7 +4,7 @@ function DonorList() {
   const [donors, setDonors] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/donors")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/donors")
       .then((response) => response.json())
       .then((data) => setDonors(data))
       .catch((error) => console.log("Error:", error));

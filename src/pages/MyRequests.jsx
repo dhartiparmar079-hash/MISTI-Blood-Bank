@@ -25,7 +25,7 @@ function MyRequests() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/my-requests",
+        "https://misti-blood-bank-backend.onrender.com/api/my-requests",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -71,7 +71,7 @@ function MyRequests() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/requests/${editId}`,
+        `https://misti-blood-bank-backend.onrender.com/api/requests/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -105,7 +105,7 @@ function MyRequests() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/requests/${id}`,
+        `https://misti-blood-bank-backend.onrender.com/api/requests/${id}`,
         {
           method: "DELETE",
           headers: {

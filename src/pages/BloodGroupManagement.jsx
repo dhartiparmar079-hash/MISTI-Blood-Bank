@@ -9,7 +9,7 @@ function BloodGroupManagement() {
   const validGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
   const fetchGroups = () => {
-    fetch("http://localhost:5000/api/blood-groups")
+    fetch("https://misti-blood-bank-backend.onrender.com/api/blood-groups")
       .then((res) => res.json())
       .then((data) => setGroups(data))
       .catch((error) => console.log(error));
@@ -30,7 +30,7 @@ function BloodGroupManagement() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/blood-groups", {
+      const response = await fetch("https://misti-blood-bank-backend.onrender.com/api/blood-groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ group })
@@ -65,7 +65,7 @@ function BloodGroupManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/blood-groups/${editId}`,
+        `https://misti-blood-bank-backend.onrender.com/api/blood-groups/${editId}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -91,7 +91,7 @@ function BloodGroupManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/blood-groups/${id}`,
+        `https://misti-blood-bank-backend.onrender.com/api/blood-groups/${id}`,
         { method: "DELETE" }
       );
 
