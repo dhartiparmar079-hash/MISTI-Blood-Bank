@@ -32,3 +32,11 @@ dist/
 build/
 *.code-search
 src/pages/.gitignore
+dist/
+build/
+*.code-search
+src/pages/.gitignore
+
+# Python cache files
+__pycache__/
+*.py[cod]
