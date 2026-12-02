@@ -1,12 +1,21 @@
-const mongoose = require("mongoose");
 
-const bloodGroupSchema = new mongoose.Schema({
-  group: {
-    type: String,
-    required: true,
-    unique: true,
-    enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
-  }
-});
+class BloodGroup(models.Model):
+    GROUP_CHOICES = [
+        ("A+", "A+"),
+        ("A-", "A-"),
+        ("B+", "B+"),
+        ("B-", "B-"),
+        ("AB+", "AB+"),
+        ("AB-", "AB-"),
+        ("O+", "O+"),
+        ("O-", "O-"),
+    ]
 
-module.exports = mongoose.model("BloodGroup", bloodGroupSchema);
+    group = models.CharField(
+        max_length=3,
+        choices=GROUP_CHOICES,
+        unique=True
+    )
+
+    def __str__(self):
+        return self.group

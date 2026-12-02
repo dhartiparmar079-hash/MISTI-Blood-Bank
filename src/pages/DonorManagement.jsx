@@ -1,96 +1,108 @@
+
 import { useEffect, useState } from "react";
+
+const API = "http://127.0.0.1:8000/api/donors/";
 
 function DonorManagement() {
   const [donors, setDonors] = useState([]);
   const [editId, setEditId] = useState(null);
+  const [message, setMessage] = useState("");
 
   const [form, setForm] = useState({
     name: "",
-    mobile: "",
     email: "",
-    bloodGroup: "",
-    city: ""
+    phone: "",
+    age: "",
+    gender: "",
+    blood_group: "",
+    city: "",
+    address: ""
   });
 
-  const fetchDonors = () => {
-    fetch("https://misti-blood-bank-backend.onrender.com/api/donors")
-      .then((res) => res.json())
-      .then((data) => setDonors(data))
-      .catch((error) => console.log(error));
+  const fetchDonors = async () => {
+    try {
+      const response = await fetch(API);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error("Donor loading failed");
+      }
+
+      setDonors(Array.isArray(data) ? data : []);
+    } catch (error) {
+      setMessage(error.message);
+      setDonors([]);
+    }
   };
 
   useEffect(() => {
     fetchDonors();
   }, []);
 
-  // Edit Donor
-  const editDonor = (donor) => {
-    setEditId(donor._id);
+  const handleChange = (e) => {
     setForm({
-      name: donor.name,
-      mobile: donor.mobile,
-      email: donor.email || "",
-      bloodGroup: donor.bloodGroup,
-      city: donor.city
+      ...form,
+      [e.target.name]: e.target.value
     });
   };
 
-  // Update Donor
+  const editDonor = (donor) => {
+    setEditId(donor.id);
+    setForm({
+      name: donor.name || "",
+      email: donor.email || "",
+      phone: donor.phone || "",
+      age: donor.age || "",
+      gender: donor.gender || "",
+      blood_group: donor.blood_group || "",
+      city: donor.city || "",
+      address: donor.address || ""
+    });
+  };
+
   const updateDonor = async (e) => {
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        `https://misti-blood-bank-backend.onrender.com/api/donors/${editId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(form)
-        }
-      );
+      const response = await fetch(`${API}${editId}/`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form)
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Update failed");
+        throw new Error(JSON.stringify(data));
       }
 
       alert("Donor Updated Successfully!");
-
       setEditId(null);
-      setForm({
-        name: "",
-        mobile: "",
-        email: "",
-        bloodGroup: "",
-        city: ""
-      });
-
+      setMessage("");
       fetchDonors();
+
     } catch (error) {
       alert(error.message);
     }
   };
 
-  // Delete Donor
   const deleteDonor = async (id) => {
-    const confirmDelete = window.confirm("Delete this donor?");
-
-    if (!confirmDelete) return;
+    if (!window.confirm("Delete this donor?")) return;
 
     try {
-      const response = await fetch(
-        `https://misti-blood-bank-backend.onrender.com/api/donors/${id}`,
-        { method: "DELETE" }
-      );
+      const response = await fetch(`${API}${id}/`, {
+        method: "DELETE"
+      });
 
       if (!response.ok) {
         throw new Error("Delete failed");
       }
 
+      alert("Donor Deleted Successfully!");
       fetchDonors();
+
     } catch (error) {
       alert(error.message);
     }
@@ -102,7 +114,11 @@ function DonorManagement() {
         Donor Management
       </h1>
 
-      {editId && (
+      {message && (
+        <p className="text-center text-red-600 mb-4">{message}</p>
+      )}
+
+      {editId !== null && (
         <form
           onSubmit={updateDonor}
           className="max-w-xl mx-auto bg-white p-6 rounded-xl shadow mb-8 space-y-4"
@@ -111,67 +127,17 @@ function DonorManagement() {
             Edit Donor
           </h2>
 
-          <input
-            name="name"
-            value={form.name}
-            onChange={(e) =>
-              setForm({ ...form, name: e.target.value })
-            }
-            required
-            placeholder="Name"
-            className="w-full border p-3 rounded-lg"
-          />
-
-          <input
-            name="mobile"
-            value={form.mobile}
-            onChange={(e) =>
-              setForm({ ...form, mobile: e.target.value })
-            }
-            required
-            placeholder="Mobile"
-            className="w-full border p-3 rounded-lg"
-          />
-
-          <input
-            name="email"
-            value={form.email}
-            onChange={(e) =>
-              setForm({ ...form, email: e.target.value })
-            }
-            type="email"
-            placeholder="Email"
-            className="w-full border p-3 rounded-lg"
-          />
-
-          <select
-            name="bloodGroup"
-            value={form.bloodGroup}
-            onChange={(e) =>
-              setForm({ ...form, bloodGroup: e.target.value })
-            }
-            required
-            className="w-full border p-3 rounded-lg"
-          >
-            {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(
-              (group) => (
-                <option key={group} value={group}>
-                  {group}
-                </option>
-              )
-            )}
-          </select>
-
-          <input
-            name="city"
-            value={form.city}
-            onChange={(e) =>
-              setForm({ ...form, city: e.target.value })
-            }
-            required
-            placeholder="City"
-            className="w-full border p-3 rounded-lg"
-          />
+          {Object.keys(form).map((field) => (
+            <input
+              key={field}
+              name={field}
+              value={form[field]}
+              onChange={handleChange}
+              required
+              placeholder={field.replace("_", " ").toUpperCase()}
+              className="w-full border p-3 rounded-lg"
+            />
+          ))}
 
           <button className="bg-green-600 text-white px-6 py-3 rounded-lg">
             Update Donor
@@ -192,7 +158,7 @@ function DonorManagement() {
           <thead>
             <tr className="bg-red-100">
               <th className="p-3">Name</th>
-              <th className="p-3">Mobile</th>
+              <th className="p-3">Phone</th>
               <th className="p-3">Blood Group</th>
               <th className="p-3">City</th>
               <th className="p-3">Action</th>
@@ -201,25 +167,27 @@ function DonorManagement() {
 
           <tbody>
             {donors.map((donor) => (
-              <tr key={donor._id} className="border-b">
+              <tr key={donor.id} className="border-b">
                 <td className="p-3">{donor.name}</td>
-                <td className="p-3">{donor.mobile}</td>
-                <td className="p-3">{donor.bloodGroup}</td>
+                <td className="p-3">{donor.phone}</td>
+                <td className="p-3">{donor.blood_group}</td>
                 <td className="p-3">{donor.city}</td>
-                <td className="p-3 flex gap-2">
-                  <button
-                    onClick={() => editDonor(donor)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg"
-                  >
-                    Edit
-                  </button>
+                <td className="p-3">
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => editDonor(donor)}
+                      className="bg-blue-600 text-white px-4 py-2 rounded-lg"
+                    >
+                      Edit
+                    </button>
 
-                  <button
-                    onClick={() => deleteDonor(donor._id)}
-                    className="bg-red-600 text-white px-4 py-2 rounded-lg"
-                  >
-                    Delete
-                  </button>
+                    <button
+                      onClick={() => deleteDonor(donor.id)}
+                      className="bg-red-600 text-white px-4 py-2 rounded-lg"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

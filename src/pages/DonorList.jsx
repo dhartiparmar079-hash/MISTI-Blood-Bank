@@ -1,13 +1,27 @@
+
 import { useEffect, useState } from "react";
 
 function DonorList() {
   const [donors, setDonors] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("https://misti-blood-bank-backend.onrender.com/api/donors")
-      .then((response) => response.json())
-      .then((data) => setDonors(data))
-      .catch((error) => console.log("Error:", error));
+    fetch("http://127.0.0.1:8000/api/donors/")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to load donors");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setDonors(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error.message);
+        setLoading(false);
+      });
   }, []);
 
   return (
@@ -16,34 +30,46 @@ function DonorList() {
         MISTI - Donor List
       </h1>
 
-      <div className="max-w-5xl mx-auto bg-white p-6 rounded-xl shadow">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="bg-red-100">
-              <th className="p-3">Name</th>
-              <th className="p-3">Mobile</th>
-              <th className="p-3">Email</th>
-              <th className="p-3">Blood Group</th>
-              <th className="p-3">City</th>
-            </tr>
-          </thead>
+      <div className="max-w-6xl mx-auto bg-white p-6 rounded-xl shadow overflow-x-auto">
 
-          <tbody>
-            {donors.map((donor) => (
-              <tr key={donor._id} className="border-b">
-                <td className="p-3">{donor.name}</td>
-                <td className="p-3">{donor.mobile}</td>
-                <td className="p-3">{donor.email}</td>
-                <td className="p-3">{donor.bloodGroup}</td>
-                <td className="p-3">{donor.city}</td>
+        {loading && <p className="text-center">Loading Donors...</p>}
+
+        {error && (
+          <p className="text-center text-red-600">{error}</p>
+        )}
+
+        {!loading && !error && (
+          <table className="w-full text-left">
+            <thead>
+              <tr className="bg-red-100">
+                <th className="p-3">Name</th>
+                <th className="p-3">Mobile</th>
+                <th className="p-3">Email</th>
+                <th className="p-3">Age</th>
+                <th className="p-3">Blood Group</th>
+                <th className="p-3">City</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
 
-        {donors.length === 0 && (
+            <tbody>
+              {donors.map((donor) => (
+                <tr key={donor.id} className="border-b">
+                  <td className="p-3">{donor.name}</td>
+                  <td className="p-3">{donor.phone}</td>
+                  <td className="p-3">{donor.email}</td>
+                  <td className="p-3">{donor.age}</td>
+                  <td className="p-3">{donor.blood_group}</td>
+                  <td className="p-3">{donor.city}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {!loading && !error && donors.length === 0 && (
           <p className="text-center p-5">No Donors Found</p>
         )}
+
       </div>
     </div>
   );

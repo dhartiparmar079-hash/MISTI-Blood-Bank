@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 function UserLogin() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
@@ -10,15 +10,15 @@ function UserLogin() {
 
     try {
       const response = await fetch(
-        "https://misti-blood-bank-backend.onrender.com/api/users/login",
+        "http://127.0.0.1:8000/api/users/login/",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            email: email.trim().toLowerCase(),
-            password
+            username: username.trim(),
+            password: password
           })
         }
       );
@@ -30,11 +30,10 @@ function UserLogin() {
         return;
       }
 
-      localStorage.setItem("user", JSON.stringify(data.user));
       localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
 
       alert("Login Successful!");
-
       window.location.href = "/user-dashboard";
 
     } catch (error) {
@@ -54,10 +53,10 @@ function UserLogin() {
         </h1>
 
         <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          type="text"
+          placeholder="Enter Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
           className="w-full border p-3 rounded mb-4"
           required
         />
@@ -67,9 +66,18 @@ function UserLogin() {
           placeholder="Enter Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border p-3 rounded mb-4"
+          className="w-full border p-3 rounded mb-2"
           required
         />
+
+        <div className="text-right mb-4">
+          <a
+            href="/forgot-password"
+            className="text-red-600 hover:underline text-sm"
+          >
+            Forgot Password?
+          </a>
+        </div>
 
         <button
           type="submit"

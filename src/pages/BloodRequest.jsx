@@ -5,7 +5,7 @@ function BloodRequest() {
   const [form, setForm] = useState({
     name: "",
     mobile: "",
-    bloodGroup: "",
+    blood_group: "",
     city: ""
   });
 
@@ -32,12 +32,12 @@ function BloodRequest() {
 
     try {
       const response = await fetch(
-        "https://misti-blood-bank-backend.onrender.com/api/requests",
+        "http://127.0.0.1:8000/api/my-requests/",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
+            "Authorization": `Token ${token}`
           },
           body: JSON.stringify(form)
         }
@@ -46,9 +46,7 @@ function BloodRequest() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || data.error || "Request failed"
-        );
+        throw new Error(JSON.stringify(data));
       }
 
       setMessage("Blood Request Submitted Successfully!");
@@ -56,7 +54,7 @@ function BloodRequest() {
       setForm({
         name: "",
         mobile: "",
-        bloodGroup: "",
+        blood_group: "",
         city: ""
       });
 
@@ -95,19 +93,21 @@ function BloodRequest() {
           />
 
           <select
-            name="bloodGroup"
-            value={form.bloodGroup}
+            name="blood_group"
+            value={form.blood_group}
             onChange={handleChange}
             required
             className="w-full border p-3 rounded-lg"
           >
             <option value="">Select Blood Group</option>
 
-            {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(group => (
-              <option key={group} value={group}>
-                {group}
-              </option>
-            ))}
+            {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(
+              (group) => (
+                <option key={group} value={group}>
+                  {group}
+                </option>
+              )
+            )}
           </select>
 
           <input
