@@ -178,6 +178,8 @@ function App() {
         <Route path="/register" element={<DonorRegistration />} />
         <Route path="/donors" element={<DonorList />} />
         <Route path="/availability" element={<BloodAvailability />} />
+        <Route path="/blood-availability" element={<BloodAvailability />} />
+        <Route path="/blood-request-management" element={<BloodRequestManagement />} />
         <Route path="/request" element={<BloodRequest />} />
         <Route path="/blood-request" element={<BloodRequest />} />
         <Route path="/my-requests" element={<MyRequests />} />
@@ -193,8 +195,7 @@ function App() {
         <Route path="/user-dashboard" element={<UserDashboard />} />
         <Route path="/my-profile" element={<MyProfile />} />
         <Route path="/blood-stock" element={<BloodStockManagement />} />
-        <Route path="/blood-availability" element={<BloodAvailability />} />
-        <Route path="/blood-request-management" element={<BloodRequestManagement />} />
+      
       </Routes>
     </BrowserRouter>
   );
