@@ -14,7 +14,8 @@ from .views import (
     blood_stock_detail,
     my_requests,
     get_security_question,
-    security_reset_password
+    security_reset_password,
+    user_management_list,
 )
 
 urlpatterns = [
@@ -34,6 +35,7 @@ urlpatterns = [
     # USER APIs
     path('users/register/', user_register, name='user_register'),
     path('users/login/', user_login, name='user_login'),
+    path('users/management/', user_management_list, name='user_management_list'),
 
     # MY REQUESTS API
     path('my-requests/', my_requests, name='my_requests'),
