@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 function AdminDashboard() {
   const [donors, setDonors] = useState([]);
@@ -14,24 +15,36 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const responses = await Promise.all([
-          fetch(`${API}donors/`),
-          fetch(`${API}requests/`),
-          fetch(`${API}blood-groups/`),
-          fetch(`${API}blood-stock/`)
-        ]);
+        const [donorRes, requestRes, groupRes, stockRes] =
+          await Promise.all([
+            fetch(`${API}donors/`),
+            fetch(`${API}requests/`),
+            fetch(`${API}blood-groups/`),
+            fetch(`${API}blood-stock/`)
+          ]);
 
-        if (responses.some((res) => !res.ok)) {
-          throw new Error("API data loading failed");
+        if (
+          !donorRes.ok ||
+          !requestRes.ok ||
+          !groupRes.ok ||
+          !stockRes.ok
+        ) {
+          throw new Error("API loading failed");
         }
 
         const [donorData, requestData, groupData, stockData] =
-          await Promise.all(responses.map((res) => res.json()));
+          await Promise.all([
+            donorRes.json(),
+            requestRes.json(),
+            groupRes.json(),
+            stockRes.json()
+          ]);
 
-        setDonors(donorData);
-        setRequests(requestData);
-        setGroups(groupData);
-        setStocks(stockData);
+        setDonors(Array.isArray(donorData) ? donorData : []);
+        setRequests(Array.isArray(requestData) ? requestData : []);
+        setGroups(Array.isArray(groupData) ? groupData : []);
+        setStocks(Array.isArray(stockData) ? stockData : []);
+
       } catch (err) {
         console.error("Dashboard Error:", err);
         setError("Dashboard data load કરવામાં સમસ્યા આવી.");
@@ -60,16 +73,47 @@ function AdminDashboard() {
     0
   );
 
-  const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+  const bloodGroups = [
+    "A+", "A-", "B+", "B-",
+    "AB+", "AB-", "O+", "O-"
+  ];
 
   const statistics = [
-    { title: "Total Donors", count: donors.length, icon: "❤️" },
-    { title: "Total Requests", count: requests.length, icon: "📋" },
-    { title: "Blood Groups", count: groups.length, icon: "🩸" },
-    { title: "Total Blood Units", count: totalUnits, icon: "🧪" },
-    { title: "Pending Requests", count: pending, icon: "⏳" },
-    { title: "Approved Requests", count: accepted, icon: "✅" },
-    { title: "Rejected Requests", count: rejected, icon: "❌" }
+    {
+      title: "Total Donors",
+      count: donors.length,
+      icon: "❤️"
+    },
+    {
+      title: "Total Requests",
+      count: requests.length,
+      icon: "📋"
+    },
+    {
+      title: "Blood Groups",
+      count: groups.length,
+      icon: "🩸"
+    },
+    {
+      title: "Total Blood Units",
+      count: totalUnits,
+      icon: "🧪"
+    },
+    {
+      title: "Pending Requests",
+      count: pending,
+      icon: "⏳"
+    },
+    {
+      title: "Approved Requests",
+      count: accepted,
+      icon: "✅"
+    },
+    {
+      title: "Rejected Requests",
+      count: rejected,
+      icon: "❌"
+    }
   ];
 
   const managementCards = [
@@ -81,25 +125,26 @@ function AdminDashboard() {
     },
     {
       title: "User Management",
-      description: "Manage registered users and their accounts.",
+      description: "View and manage registered user accounts.",
       icon: "👥",
-      link: "https://misti-blood-bank.onrender.com/admin/auth/user/"
+      link: "https://misti-blood-bank.onrender.com/admin/auth/user/",
+      external: true
     },
     {
       title: "Blood Group Management",
-      description: "View and manage all blood groups.",
+      description: "View, add and manage all blood groups.",
       icon: "❤️",
       link: "/blood-group-management"
     },
     {
       title: "Blood Stock Management",
-      description: "Manage available blood units and stock.",
+      description: "View and update available blood units.",
       icon: "🧪",
       link: "/blood-stock-management"
     },
     {
       title: "Blood Request Management",
-      description: "View and manage blood requests.",
+      description: "View and manage all blood requests.",
       icon: "📋",
       link: "/blood-request-management"
     }
@@ -119,9 +164,12 @@ function AdminDashboard() {
           </p>
         </div>
 
-        <span className="bg-red-50 text-red-600 px-5 py-3 rounded-lg font-semibold">
-          Admin Dashboard
-        </span>
+        <Link
+          to="/"
+          className="bg-red-50 text-red-600 px-5 py-3 rounded-lg font-semibold hover:bg-red-100"
+        >
+          Home
+        </Link>
       </header>
 
       <main className="p-5 md:p-8 max-w-7xl mx-auto">
@@ -137,7 +185,9 @@ function AdminDashboard() {
         </section>
 
         {loading && (
-          <p className="text-blue-600 mb-5">Loading dashboard data...</p>
+          <p className="bg-blue-50 text-blue-700 p-4 rounded-lg mb-5">
+            Loading dashboard data...
+          </p>
         )}
 
         {error && (
@@ -146,35 +196,38 @@ function AdminDashboard() {
           </p>
         )}
 
-        {/* Statistics */}
-        <h2 className="text-xl font-bold text-gray-800 mb-5">
-          Dashboard Overview
-        </h2>
+        {/* Dashboard Statistics */}
+        <section>
+          <h2 className="text-xl font-bold text-gray-800 mb-5">
+            Dashboard Overview
+          </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {statistics.map((item) => (
-            <div
-              key={item.title}
-              className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition"
-            >
-              <div className="flex justify-between items-center gap-2">
-                <p className="text-gray-500 font-medium">
-                  {item.title}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {statistics.map((item) => (
+              <div
+                key={item.title}
+                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition duration-300"
+              >
+                <div className="flex justify-between items-center gap-2">
+                  <p className="text-gray-500 font-medium">
+                    {item.title}
+                  </p>
+
+                  <span className="text-3xl bg-red-50 p-3 rounded-xl">
+                    {item.icon}
+                  </span>
+                </div>
+
+                <p className="text-4xl font-bold text-red-600 mt-5">
+                  {item.count}
                 </p>
-                <span className="text-3xl bg-red-50 p-3 rounded-xl">
-                  {item.icon}
-                </span>
               </div>
-
-              <p className="text-4xl font-bold text-red-600 mt-5">
-                {item.count}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
 
         {/* Management Section */}
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="text-2xl font-bold text-gray-800 mb-2">
             Management Section
           </h2>
@@ -183,33 +236,57 @@ function AdminDashboard() {
             Select a section to manage your blood bank system.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {managementCards.map((item) => (
-              <a
-                key={item.title}
-                href={item.link}
-                target={item.link.startsWith("http") ? "_blank" : "_self"}
-                rel="noreferrer"
-                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition block"
-              >
-                <div className="flex justify-between items-center">
-                  <span className="text-4xl">{item.icon}</span>
-                  <span className="text-red-600 text-xl">→</span>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {managementCards.map((item) => {
+              const cardContent = (
+                <>
+                  <div className="flex justify-between items-center">
+                    <span className="text-4xl">
+                      {item.icon}
+                    </span>
 
-                <h3 className="text-xl font-bold text-gray-800 mt-5">
-                  {item.title}
-                </h3>
+                    <span className="text-red-600 text-2xl">
+                      →
+                    </span>
+                  </div>
 
-                <p className="text-gray-500 mt-2">
-                  {item.description}
-                </p>
+                  <h3 className="text-xl font-bold text-gray-800 mt-5">
+                    {item.title}
+                  </h3>
 
-                <p className="text-red-600 font-semibold mt-5">
-                  Manage Now →
-                </p>
-              </a>
-            ))}
+                  <p className="text-gray-500 mt-2">
+                    {item.description}
+                  </p>
+
+                  <p className="text-red-600 font-semibold mt-5">
+                    Manage Now →
+                  </p>
+                </>
+              );
+
+              const cardClass =
+                "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition duration-300 block";
+
+              return item.external ? (
+                <a
+                  key={item.title}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cardClass}
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                <Link
+                  key={item.title}
+                  to={item.link}
+                  className={cardClass}
+                >
+                  {cardContent}
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -232,11 +309,12 @@ function AdminDashboard() {
               return (
                 <div
                   key={group}
-                  className="bg-red-50 border border-red-100 p-6 rounded-xl text-center"
+                  className="bg-red-50 border border-red-100 p-6 rounded-xl text-center hover:bg-red-100 transition"
                 >
                   <h3 className="text-3xl font-bold text-red-600">
                     {group}
                   </h3>
+
                   <p className="text-gray-600 mt-2 font-medium">
                     {count} Donors
                   </p>
@@ -246,7 +324,7 @@ function AdminDashboard() {
           </div>
         </section>
 
-        {/* Blood Stock */}
+        {/* Blood Stock Statistics */}
         <section className="bg-white p-6 md:p-8 rounded-2xl shadow-sm mt-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-2">
             🧪 Blood Stock Statistics
@@ -262,12 +340,14 @@ function AdminDashboard() {
                 (item) => item.blood_group === group
               );
 
-              const units = stock ? Number(stock.units) : 0;
+              const units = stock
+                ? Number(stock.units || 0)
+                : 0;
 
               return (
                 <div
                   key={group}
-                  className="border border-gray-200 p-6 rounded-xl text-center"
+                  className="border border-gray-200 p-6 rounded-xl text-center hover:shadow-md transition"
                 >
                   <h3 className="text-3xl font-bold text-red-600">
                     {group}
@@ -277,7 +357,9 @@ function AdminDashboard() {
                     {units}
                   </p>
 
-                  <p className="text-gray-500 text-sm">Units</p>
+                  <p className="text-gray-500 text-sm">
+                    Units
+                  </p>
 
                   <span
                     className={`inline-block mt-3 px-3 py-1 rounded-full text-sm font-semibold ${
@@ -294,6 +376,7 @@ function AdminDashboard() {
           </div>
         </section>
 
+        {/* Footer */}
         <footer className="text-center text-gray-500 mt-10 pb-5">
           © 2026 MISTI Blood Bank Management System
         </footer>

@@ -30,10 +30,19 @@ function Home() {
 
         <div className="flex flex-wrap gap-5 font-medium text-gray-700">
           <Link to="/" className="hover:text-red-600">Home</Link>
-          <Link to="/availability" className="hover:text-red-600">Blood Availability</Link>
-          <Link to="/request" className="hover:text-red-600">Blood Request</Link>
-          <Link to="/login" className="hover:text-red-600">Login</Link>
-          <Link to="/user-register" className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+          <Link to="/availability" className="hover:text-red-600">
+            Blood Availability
+          </Link>
+          <Link to="/request" className="hover:text-red-600">
+            Blood Request
+          </Link>
+          <Link to="/login" className="hover:text-red-600">
+            Login
+          </Link>
+          <Link
+            to="/user-register"
+            className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
+          >
             Register
           </Link>
         </div>
@@ -115,33 +124,48 @@ function Home() {
 
             <div className="p-7 rounded-xl shadow-md text-center hover:shadow-xl">
               <div className="text-5xl">🩸</div>
-              <h3 className="text-xl font-bold mt-4">Blood Availability</h3>
+              <h3 className="text-xl font-bold mt-4">
+                Blood Availability
+              </h3>
               <p className="text-gray-600 mt-3">
                 Check available blood groups and stock.
               </p>
-              <Link to="/availability" className="text-red-600 font-semibold inline-block mt-4">
+              <Link
+                to="/availability"
+                className="text-red-600 font-semibold inline-block mt-4"
+              >
                 View Stock →
               </Link>
             </div>
 
             <div className="p-7 rounded-xl shadow-md text-center hover:shadow-xl">
               <div className="text-5xl">❤️</div>
-              <h3 className="text-xl font-bold mt-4">Donor Registration</h3>
+              <h3 className="text-xl font-bold mt-4">
+                Donor Registration
+              </h3>
               <p className="text-gray-600 mt-3">
                 Register as a blood donor.
               </p>
-              <Link to="/register" className="text-red-600 font-semibold inline-block mt-4">
+              <Link
+                to="/register"
+                className="text-red-600 font-semibold inline-block mt-4"
+              >
                 Register Now →
               </Link>
             </div>
 
             <div className="p-7 rounded-xl shadow-md text-center hover:shadow-xl">
               <div className="text-5xl">📋</div>
-              <h3 className="text-xl font-bold mt-4">Blood Request</h3>
+              <h3 className="text-xl font-bold mt-4">
+                Blood Request
+              </h3>
               <p className="text-gray-600 mt-3">
                 Submit a blood request easily.
               </p>
-              <Link to="/request" className="text-red-600 font-semibold inline-block mt-4">
+              <Link
+                to="/request"
+                className="text-red-600 font-semibold inline-block mt-4"
+              >
                 Request Blood →
               </Link>
             </div>
@@ -173,33 +197,58 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* Home */}
         <Route path="/" element={<Home />} />
 
+        {/* Donor */}
         <Route path="/register" element={<DonorRegistration />} />
         <Route path="/donors" element={<DonorList />} />
+        <Route path="/donor-management" element={<DonorManagement />} />
+
+        {/* Blood Availability */}
         <Route path="/availability" element={<BloodAvailability />} />
         <Route path="/blood-availability" element={<BloodAvailability />} />
-        <Route path="/blood-request-management" element={<BloodRequestManagement />} />
+
+        {/* Blood Groups */}
+        <Route path="/blood-groups" element={<BloodGroupManagement />} />
+        <Route
+          path="/blood-group-management"
+          element={<BloodGroupManagement />}
+        />
+
+        {/* Blood Stock */}
+        <Route path="/blood-stock" element={<BloodStockManagement />} />
+        <Route
+          path="/blood-stock-management"
+          element={<BloodStockManagement />}
+        />
+
+        {/* Blood Requests */}
         <Route path="/request" element={<BloodRequest />} />
         <Route path="/blood-request" element={<BloodRequest />} />
         <Route path="/my-requests" element={<MyRequests />} />
         <Route path="/blood-request-list" element={<BloodRequestList />} />
-        <Route path="/blood-groups" element={<BloodGroupManagement />} />
-        <Route path="/donor-management" element={<DonorManagement />} />
+        <Route
+          path="/blood-request-management"
+          element={<BloodRequestManagement />}
+        />
+
+        {/* Admin */}
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
+
+        {/* User */}
         <Route path="/user-register" element={<UserRegistration />} />
         <Route path="/login" element={<UserLogin />} />
         <Route path="/user-login" element={<UserLogin />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/user-dashboard" element={<UserDashboard />} />
         <Route path="/my-profile" element={<MyProfile />} />
-        <Route path="/blood-stock" element={<BloodStockManagement />} />
-      
+
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
-
