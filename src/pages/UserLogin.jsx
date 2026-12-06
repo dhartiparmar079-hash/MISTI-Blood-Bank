@@ -36,10 +36,8 @@ function UserLogin() {
       try {
         data = JSON.parse(responseText);
       } catch (error) {
-        console.error("Backend HTML/Error Response:", responseText);
-        alert(
-          `Server Error: ${response.status}. Please check Render Backend Logs.`
-        );
+        console.error("Backend Response:", responseText);
+        alert(`Server Error: ${response.status}`);
         return;
       }
 
@@ -50,7 +48,6 @@ function UserLogin() {
       }
 
       if (!data.token || !data.user) {
-        console.error("Invalid Response:", data);
         alert("Invalid login response from server!");
         return;
       }
@@ -63,7 +60,16 @@ function UserLogin() {
 
       alert("Login Successful!");
 
-      window.location.href = "/user-dashboard";
+      // Admin and Normal User Dashboard
+      if (
+        data.user.is_superuser === true ||
+        data.user.is_staff === true ||
+        data.user.role === "admin"
+      ) {
+        window.location.href = "/admin-dashboard";
+      } else {
+        window.location.href = "/user-dashboard";
+      }
 
     } catch (error) {
       console.error("Login Error:", error);
@@ -75,12 +81,10 @@ function UserLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-
       <form
         onSubmit={handleSubmit}
         className="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm"
       >
-
         <h1 className="text-3xl font-bold text-center text-red-600 mb-6">
           MISTI Login
         </h1>
@@ -123,9 +127,7 @@ function UserLogin() {
         <p className="text-center text-gray-500 text-sm mt-5">
           MISTI Blood Bank
         </p>
-
       </form>
-
     </div>
   );
 }
