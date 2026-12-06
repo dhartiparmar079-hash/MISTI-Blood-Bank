@@ -1,16 +1,33 @@
-# React + Vite
+# 🩸 MISTI Blood Bank Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🌐 Live Website
+[Visit MISTI Blood Bank](https://misti-blood-bank-frontend-2026.onrender.com/)
 
-Currently, two official plugins are available:
+## 📌 About the Project
+MISTI Blood Bank is a web-based blood bank management system designed to make blood donation and blood request management easier and more efficient.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The system helps users register as donors, check blood availability, submit blood requests, and manage donor information.
 
-## React Compiler
+## ✨ Features
+- User Registration and Login
+- Donor Registration and Management
+- Blood Group Management
+- Blood Availability Checking
+- Blood Request Management
+- Blood Stock Management
+- Admin Dashboard
+- User Dashboard
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
+- React.js
+- JavaScript
+- Tailwind CSS
+- Python
+- Django REST Framework
+- MySQL
 
-## Expanding the ESLint configuration
+## 🚀 Live Demo
+https://misti-blood-bank-frontend-2026.onrender.com/
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 👩‍💻 Developed By
+MISTI Blood Bank Project
