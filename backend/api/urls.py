@@ -16,6 +16,7 @@ from .views import (
     get_security_question,
     security_reset_password,
     user_management_list,
+    user_status_update,
 )
 
 urlpatterns = [
@@ -36,6 +37,7 @@ urlpatterns = [
     path('users/register/', user_register, name='user_register'),
     path('users/login/', user_login, name='user_login'),
     path('users/management/', user_management_list, name='user_management_list'),
+    path('users/management/<int:pk>/status/', user_status_update, name='user_status_update'),
 
     # MY REQUESTS API
     path('my-requests/', my_requests, name='my_requests'),

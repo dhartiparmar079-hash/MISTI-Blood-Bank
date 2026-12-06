@@ -422,3 +422,45 @@ def user_management_list(request):
         })
 
     return Response(user_data)
+
+
+# USER ACTIVATE / DEACTIVATE API - ADMIN ONLY
+@api_view(['PATCH'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAdminUser])
+def user_status_update(request, pk):
+
+    user = get_object_or_404(User, pk=pk)
+
+    # Prevent changing own account
+    if user.id == request.user.id:
+        return Response({
+            "message": "You cannot change your own account status"
+        }, status=403)
+
+    # Protect all admin accounts
+    if user.is_staff or user.is_superuser:
+        return Response({
+            "message": "Admin accounts cannot be deactivated here"
+        }, status=403)
+
+    is_active = request.data.get('is_active')
+
+    if not isinstance(is_active, bool):
+        return Response({
+            "message": "is_active must be true or false"
+        }, status=400)
+
+    user.is_active = is_active
+    user.save(update_fields=['is_active'])
+
+    return Response({
+        "message": (
+            "User activated successfully"
+            if is_active
+            else "User deactivated successfully"
+        ),
+        "id": user.id,
+        "username": user.username,
+        "is_active": user.is_active
+    })
