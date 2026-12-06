@@ -13,7 +13,7 @@ from rest_framework.decorators import (
 )
 from rest_framework.response import Response
 from rest_framework.authentication import TokenAuthentication
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.authtoken.models import Token
 
 from .models import (
@@ -392,9 +392,33 @@ def security_reset_password(request):
     user.set_password(new_password)
     user.save()
 
-    # Invalidate old login tokens after password reset
     Token.objects.filter(user=user).delete()
 
     return Response({
         "message": "Password reset successfully"
     })
+
+
+# USER MANAGEMENT API - ADMIN ONLY
+@api_view(['GET'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAdminUser])
+def user_management_list(request):
+
+    users = User.objects.all().order_by('-id')
+
+    user_data = []
+
+    for user in users:
+        user_data.append({
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "is_staff": user.is_staff,
+            "is_superuser": user.is_superuser,
+            "is_active": user.is_active,
+        })
+
+    return Response(user_data)
