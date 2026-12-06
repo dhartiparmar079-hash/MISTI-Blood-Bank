@@ -13,8 +13,10 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
+    'localhost',
+    '127.0.0.1',
+    '172.16.10.217',
+    'misti-blood-bank.onrender.com',
 ]
 
 # Installed Applications
@@ -71,8 +73,13 @@ DATABASES = {
         'NAME': os.getenv("DB_NAME"),
         'USER': os.getenv("DB_USER"),
         'PASSWORD': os.getenv("DB_PASSWORD"),
-        'HOST': os.getenv("DB_HOST", "localhost"),
-        'PORT': os.getenv("DB_PORT", "3306"),
+        'HOST': os.getenv("DB_HOST"),
+        'PORT': os.getenv("DB_PORT", "4000"),
+        'OPTIONS': {
+            'ssl': {
+                'ca': os.getenv("DB_SSL_CA"),
+            }
+        }
     }
 }
 

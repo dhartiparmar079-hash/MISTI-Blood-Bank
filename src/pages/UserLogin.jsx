@@ -10,16 +10,16 @@ function UserLogin() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/users/login/",
+       "http://172.16.10.217:8000/api/users/login/"
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
           body: JSON.stringify({
             username: username.trim(),
-            password: password
-          })
+            password: password,
+          }),
         }
       );
 
@@ -30,14 +30,20 @@ function UserLogin() {
         return;
       }
 
+      // Clear previous user's login data
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      // Save new user's login data
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
       alert("Login Successful!");
+
       window.location.href = "/user-dashboard";
 
     } catch (error) {
-      console.log(error);
+      console.log("Login Error:", error);
       alert("Server Connection Failed!");
     }
   };

@@ -3,6 +3,7 @@ import { useState } from "react";
 
 function UserRegistration() {
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [securityQuestion, setSecurityQuestion] = useState("");
@@ -20,9 +21,9 @@ function UserRegistration() {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            username: name,
-            email: email,
-            password: password,
+            username: username.trim(),
+            email: email.trim(),
+            password,
             security_question: securityQuestion,
             security_answer: securityAnswer
           })
@@ -36,9 +37,10 @@ function UserRegistration() {
         return;
       }
 
-      alert("Registration Successful!");
+      alert("Registration Successful! Now Login with your Username.");
 
       setName("");
+      setUsername("");
       setEmail("");
       setPassword("");
       setSecurityQuestion("");
@@ -62,9 +64,18 @@ function UserRegistration() {
 
         <input
           type="text"
-          placeholder="Enter Name"
+          placeholder="Enter Full Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          className="border p-3 w-full mb-4 rounded"
+          required
+        />
+
+        <input
+          type="text"
+          placeholder="Create Unique Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
           className="border p-3 w-full mb-4 rounded"
           required
         />
@@ -80,7 +91,7 @@ function UserRegistration() {
 
         <input
           type="password"
-          placeholder="Enter Password (Minimum 8 Characters)"
+          placeholder="Create Password (Minimum 8 Characters)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="border p-3 w-full mb-4 rounded"
@@ -99,18 +110,10 @@ function UserRegistration() {
           required
         >
           <option value="">Select Security Question</option>
-          <option value="What is your favourite color?">
-            What is your favourite color?
-          </option>
-          <option value="What is your favourite food?">
-            What is your favourite food?
-          </option>
-          <option value="What is your first school name?">
-            What is your first school name?
-          </option>
-          <option value="What is your favourite subject?">
-            What is your favourite subject?
-          </option>
+          <option value="What is your favourite color?">What is your favourite color?</option>
+          <option value="What is your favourite food?">What is your favourite food?</option>
+          <option value="What is your first school name?">What is your first school name?</option>
+          <option value="What is your favourite subject?">What is your favourite subject?</option>
         </select>
 
         <input

@@ -1,5 +1,11 @@
 
 from django.shortcuts import get_object_or_404
+from django.contrib.auth import authenticate
+from django.contrib.auth.models import User
+from django.contrib.auth.hashers import check_password
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+
 from rest_framework.decorators import (
     api_view,
     authentication_classes,
@@ -8,13 +14,6 @@ from rest_framework.decorators import (
 from rest_framework.response import Response
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
-
-from django.contrib.auth import authenticate
-from django.contrib.auth.models import User
-from django.contrib.auth.hashers import make_password, check_password
-from django.contrib.auth.password_validation import validate_password
-from django.core.exceptions import ValidationError
-
 from rest_framework.authtoken.models import Token
 
 from .models import (
@@ -33,6 +32,7 @@ from .serializers import (
     BloodStockSerializer
 )
 
+
 # DONOR LIST API
 @api_view(['GET', 'POST'])
 def donor_list(request):
@@ -49,6 +49,7 @@ def donor_list(request):
         return Response(serializer.data, status=201)
 
     return Response(serializer.errors, status=400)
+
 
 # DONOR DETAIL API
 @api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
@@ -79,6 +80,7 @@ def donor_detail(request, pk):
         "message": "Donor Deleted Successfully"
     })
 
+
 # BLOOD GROUP LIST API
 @api_view(['GET', 'POST'])
 def blood_group_list(request):
@@ -95,6 +97,7 @@ def blood_group_list(request):
         return Response(serializer.data, status=201)
 
     return Response(serializer.errors, status=400)
+
 
 # BLOOD GROUP DETAIL API
 @api_view(['GET', 'PUT', 'DELETE'])
@@ -124,6 +127,7 @@ def blood_group_detail(request, pk):
         "message": "Blood Group Deleted Successfully"
     })
 
+
 # BLOOD REQUEST LIST API
 @api_view(['GET', 'POST'])
 def blood_request_list(request):
@@ -140,6 +144,7 @@ def blood_request_list(request):
         return Response(serializer.data, status=201)
 
     return Response(serializer.errors, status=400)
+
 
 # BLOOD REQUEST DETAIL API
 @api_view(['GET', 'PATCH', 'DELETE'])
@@ -170,6 +175,7 @@ def blood_request_detail(request, pk):
         "message": "Blood Request Deleted Successfully"
     })
 
+
 # USER REGISTRATION API
 @api_view(['POST'])
 def user_register(request):
@@ -182,32 +188,48 @@ def user_register(request):
 
     return Response(serializer.errors, status=400)
 
+
 # USER LOGIN API
 @api_view(['POST'])
 def user_login(request):
 
-    username = request.data.get('username')
-    password = request.data.get('password')
+    username = request.data.get('username', '').strip()
+    password = request.data.get('password', '')
 
-    user = authenticate(username=username, password=password)
-
-    if user:
-        token, created = Token.objects.get_or_create(user=user)
-
+    if not username or not password:
         return Response({
-            "message": "Login Successful",
-            "token": token.key,
-            "user": {
-                "id": user.id,
-                "username": user.username,
-                "name": user.username,
-                "email": user.email
-            }
-        })
+            "message": "Username and Password are required"
+        }, status=400)
+
+    user = authenticate(
+        request,
+        username=username,
+        password=password
+    )
+
+    if user is None:
+        return Response({
+            "message": "Invalid Username or Password"
+        }, status=400)
+
+    if not user.is_active:
+        return Response({
+            "message": "This account is inactive"
+        }, status=403)
+
+    token, created = Token.objects.get_or_create(user=user)
 
     return Response({
-        "message": "Invalid Username or Password"
-    }, status=400)
+        "message": "Login Successful",
+        "token": token.key,
+        "user": {
+            "id": user.id,
+            "username": user.username,
+            "name": user.username,
+            "email": user.email
+        }
+    })
+
 
 # BLOOD STOCK LIST API
 @api_view(['GET', 'POST'])
@@ -225,6 +247,7 @@ def blood_stock_list(request):
         return Response(serializer.data, status=201)
 
     return Response(serializer.errors, status=400)
+
 
 # BLOOD STOCK DETAIL API
 @api_view(['GET', 'PUT', 'DELETE'])
@@ -254,6 +277,7 @@ def blood_stock_detail(request, pk):
         "message": "Blood Stock Deleted Successfully"
     })
 
+
 # MY REQUESTS API
 @api_view(['GET', 'POST'])
 @authentication_classes([TokenAuthentication])
@@ -280,20 +304,25 @@ def my_requests(request):
 
     return Response(serializer.errors, status=400)
 
+
 # FORGOT PASSWORD - GET SECURITY QUESTION
 @api_view(['POST'])
 def get_security_question(request):
 
     username = request.data.get('username', '').strip()
 
-    user = User.objects.filter(username__iexact=username).first()
+    user = User.objects.filter(
+        username__iexact=username
+    ).first()
 
     if not user:
         return Response({
             "message": "User not found"
         }, status=404)
 
-    profile = UserSecurityProfile.objects.filter(user=user).first()
+    profile = UserSecurityProfile.objects.filter(
+        user=user
+    ).first()
 
     if not profile:
         return Response({
@@ -304,7 +333,8 @@ def get_security_question(request):
         "security_question": profile.security_question
     })
 
-# FORGOT PASSWORD - VERIFY ANSWER AND RESET PASSWORD
+
+# FORGOT PASSWORD - RESET PASSWORD
 @api_view(['POST'])
 def security_reset_password(request):
 
@@ -323,22 +353,30 @@ def security_reset_password(request):
             "message": "Passwords do not match"
         }, status=400)
 
-    user = User.objects.filter(username__iexact=username).first()
+    user = User.objects.filter(
+        username__iexact=username
+    ).first()
 
     if not user:
         return Response({
             "message": "Invalid username or answer"
         }, status=400)
 
-    profile = UserSecurityProfile.objects.filter(user=user).first()
+    profile = UserSecurityProfile.objects.filter(
+        user=user
+    ).first()
 
-    if not profile or not check_password(answer.casefold(), profile.security_answer):
+    if not profile or not check_password(
+        answer.casefold(),
+        profile.security_answer
+    ):
         return Response({
             "message": "Invalid username or answer"
         }, status=400)
 
     try:
         validate_password(new_password, user)
+
     except ValidationError as error:
         return Response({
             "message": error.messages
@@ -346,6 +384,9 @@ def security_reset_password(request):
 
     user.set_password(new_password)
     user.save()
+
+    # Invalidate old login tokens after password reset
+    Token.objects.filter(user=user).delete()
 
     return Response({
         "message": "Password reset successfully"
