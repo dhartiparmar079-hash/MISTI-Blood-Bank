@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "http://127.0.0.1:8000/api/donors/";
+const API = "https://misti-blood-bank.onrender.com/api/donors/";
 
 function DonorManagement() {
   const [donors, setDonors] = useState([]);
@@ -203,3 +203,4 @@ function DonorManagement() {
 }
 
 export default DonorManagement;
+

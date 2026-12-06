@@ -7,7 +7,7 @@ function DonorList() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/donors/")
+    fetch("https://misti-blood-bank.onrender.com/api/donors/")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load donors");
@@ -76,3 +76,4 @@ function DonorList() {
 }
 
 export default DonorList;
+

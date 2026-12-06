@@ -7,8 +7,8 @@ function BloodAvailability() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
 
-  const STOCK_API = "http://127.0.0.1:8000/api/blood-stock/";
-  const DONOR_API = "http://127.0.0.1:8000/api/donors/";
+  const STOCK_API = "https://misti-blood-bank.onrender.com/api/blood-stock/";
+  const DONOR_API = "https://misti-blood-bank.onrender.com/api/donors/";
 
   const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -139,3 +139,4 @@ function BloodAvailability() {
 }
 
 export default BloodAvailability;
+

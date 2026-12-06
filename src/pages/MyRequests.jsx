@@ -5,7 +5,7 @@ function MyRequests() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const API = "http://127.0.0.1:8000/api/my-requests/";
+  const API = "https://misti-blood-bank.onrender.com/api/my-requests/";
 
   useEffect(() => {
     const fetchRequests = async () => {
@@ -93,3 +93,4 @@ function MyRequests() {
 }
 
 export default MyRequests;
+

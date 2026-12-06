@@ -7,7 +7,7 @@ function BloodStockManagement() {
   const [units, setUnits] = useState("");
   const [editId, setEditId] = useState(null);
 
-  const API = "http://127.0.0.1:8000/api/blood-stock/";
+  const API = "https://misti-blood-bank.onrender.com/api/blood-stock/";
 
   const fetchStocks = async () => {
     try {
@@ -173,3 +173,4 @@ function BloodStockManagement() {
 }
 
 export default BloodStockManagement;
+

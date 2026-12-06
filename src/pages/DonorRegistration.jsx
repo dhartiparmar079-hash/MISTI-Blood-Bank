@@ -28,7 +28,7 @@ function DonorRegistration() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/donors/",
+        "https://misti-blood-bank.onrender.com/api/donors/",
         {
           method: "POST",
           headers: {
@@ -143,3 +143,4 @@ function DonorRegistration() {
 }
 
 export default DonorRegistration;
+

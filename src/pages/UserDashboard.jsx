@@ -10,7 +10,7 @@ function UserDashboard() {
   const [stocks, setStocks] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/blood-stock/")
+    fetch("https://misti-blood-bank.onrender.com/api/blood-stock/")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load stock");
         return res.json();
@@ -245,3 +245,4 @@ function UserDashboard() {
 }
 
 export default UserDashboard;
+

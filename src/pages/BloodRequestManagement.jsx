@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 function BloodRequestManagement() {
   const [requests, setRequests] = useState([]);
 
-  const API = "http://127.0.0.1:8000/api/requests/";
+  const API = "https://misti-blood-bank.onrender.com/api/requests/";
 
   const fetchRequests = async () => {
     try {
@@ -124,3 +124,4 @@ function BloodRequestManagement() {
 }
 
 export default BloodRequestManagement;
+

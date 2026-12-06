@@ -32,7 +32,7 @@ function BloodRequest() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/my-requests/",
+        "https://misti-blood-bank.onrender.com/api/my-requests/",
         {
           method: "POST",
           headers: {
@@ -139,3 +139,4 @@ function BloodRequest() {
 }
 
 export default BloodRequest;
+

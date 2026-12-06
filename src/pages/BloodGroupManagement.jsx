@@ -6,7 +6,7 @@ function BloodGroupManagement() {
   const [group, setGroup] = useState("");
   const [editId, setEditId] = useState(null);
 
-  const API = "http://127.0.0.1:8000/api/blood-groups/";
+  const API = "https://misti-blood-bank.onrender.com/api/blood-groups/";
 
   const fetchGroups = () => {
     fetch(API)
@@ -152,3 +152,4 @@ function BloodGroupManagement() {
 }
 
 export default BloodGroupManagement;
+

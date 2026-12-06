@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 function BloodRequestList() {
-  const API = "http://127.0.0.1:8000/api/requests/";
+  const API = "https://misti-blood-bank.onrender.com/api/requests/";
 
   const [requests, setRequests] = useState([]);
   const [search, setSearch] = useState("");
@@ -250,3 +250,4 @@ function BloodRequestList() {
 }
 
 export default BloodRequestList;
+

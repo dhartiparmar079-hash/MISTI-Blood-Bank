@@ -7,7 +7,7 @@ function AdminDashboard() {
   const [groups, setGroups] = useState([]);
   const [stocks, setStocks] = useState([]);
 
-  const API = "http://127.0.0.1:8000/api/";
+  const API = "https://misti-blood-bank.onrender.com/api/";
 
   useEffect(() => {
     const fetchData = async () => {
@@ -226,3 +226,4 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
+

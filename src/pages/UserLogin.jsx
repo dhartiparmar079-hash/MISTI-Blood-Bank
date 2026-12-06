@@ -10,7 +10,7 @@ function UserLogin() {
 
     try {
       const response = await fetch(
-       "http://172.16.10.217:8000/api/users/login/"
+        "https://misti-blood-bank.onrender.com/api/users/login/",
         {
           method: "POST",
           headers: {
@@ -30,11 +30,9 @@ function UserLogin() {
         return;
       }
 
-      // Clear previous user's login data
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 
-      // Save new user's login data
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 

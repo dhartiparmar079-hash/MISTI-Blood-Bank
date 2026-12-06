@@ -16,7 +16,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/forgot-password/",
+        "https://misti-blood-bank.onrender.com/api/forgot-password/",
         {
           method: "POST",
           headers: {
@@ -51,7 +51,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/reset-password/",
+        "https://misti-blood-bank.onrender.com/api/reset-password/",
         {
           method: "POST",
           headers: {
@@ -182,3 +182,4 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
+
