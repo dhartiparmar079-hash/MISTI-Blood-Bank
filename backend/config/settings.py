@@ -18,7 +18,10 @@ ALLOWED_HOSTS = [
     '172.16.10.217',
     'misti-blood-bank.onrender.com',
 ]
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://misti-blood-bank.onrender.com",
+    "https://misti-blood-bank-frontend-2026.onrender.com",
+]
 # Installed Applications
 INSTALLED_APPS = [
     'rest_framework',
